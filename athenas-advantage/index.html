@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b31">
+  <meta name="description" content="Athena’s Advantage amount-to-product workflow and landing page draft.">
+  <title>Athena’s Advantage</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#workspace" aria-label="Athena’s Advantage home">
+        <span class="brand-mark">A</span><span><strong>Athena’s Advantage</strong><small>Payment & product workspace</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="workspace">Owner workspace</button>
+        <button class="nav-link" data-view="landing">Landing page</button>
+      </nav>
+      <span class="draft-pill"><i></i> Private draft</span>
+    </header>
+
+    <main>
+      <section class="view active" id="workspace-view" aria-labelledby="workspace-title">
+        <div class="hero-row">
+          <div>
+            <p class="eyebrow">ATHENA’S ADVANTAGE / CONTROL CENTER</p>
+            <h1 id="workspace-title">Your payment workflow,<br><em>ready to define.</em></h1>
+            <p class="hero-copy">Set the amount rules once. Keep every product, customer request, receipt, and setup decision in one place.</p>
+          </div>
+          <aside class="next-card">
+            <div class="card-topline"><span class="tiny-label">YOUR NEXT ACTION</span><span class="step-count">01 / 01</span></div>
+            <h2 id="next-action-title">Add your first price and product</h2>
+            <p id="next-action-copy">Replace the sample rule with an exact amount and the digital product it should unlock.</p>
+            <button class="button button-light" id="next-action-button">Set up amount rule</button>
+          </aside>
+        </div>
+
+        <div class="safety-banner"><span class="safety-icon">i</span><div><strong>Checkout is off while details are pending.</strong><span>This draft does not charge customers, issue invoices, or change live payment settings. Records and settings here stay in this browser.</span></div><span class="status-tag amber">Needs approval</span></div>
+
+        <section class="metrics" aria-label="Workflow summary">
+          <article class="metric"><span class="metric-label">AMOUNT RULES</span><strong id="metric-rules">0</strong><small>Configured for fulfillment</small></article>
+          <article class="metric"><span class="metric-label">CUSTOMER REQUESTS</span><strong id="metric-customers">0</strong><small>Saved in this browser</small></article>
+          <article class="metric"><span class="metric-label">INVOICES</span><strong id="metric-invoices">0</strong><small>None issued in draft</small></article>
+          <article class="metric"><span class="metric-label">APPROVALS NEEDED</span><strong id="metric-approvals">0</strong><small>Payment setup and product details</small></article>
+        </section>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">RULES & FULFILLMENT</p><h2>Amount-to-product rules</h2><p>Exact matches only. A request is not a payment and never triggers delivery by itself.</p></div>
+          <button class="button button-dark" id="add-rule">＋ Add amount rule</button>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>PAYMENT AMOUNT</th><th>DIGITAL PRODUCT</th><th>INVOICE STATUS</th><th>RULE STATUS</th><th></th></tr></thead><tbody id="rules-table"></tbody></table>
+          <div class="empty-state" id="rules-empty"><span class="empty-symbol">＋</span><strong>No active amount rules</strong><p>Add a final amount and product. Placeholder values won’t match a customer checkout.</p><button class="text-button" id="add-rule-empty">Create the first rule</button></div>
+        </div>
+
+        <div class="two-column">
+          <section class="panel">
+            <div class="section-heading compact"><div><p class="eyebrow">CUSTOMER ACTIVITY</p><h2>Requests & invoices</h2></div><span class="status-tag slate">Draft data</span></div>
+            <div class="table-wrap small-table"><table><thead><tr><th>AMOUNT / PRODUCT</th><th>CUSTOMER</th><th>PAYMENT / INVOICE</th><th>RECEIPT</th><th></th></tr></thead><tbody id="customers-table"></tbody></table><div class="empty-state small-empty" id="customers-empty"><strong>No customer requests yet</strong><p>Use the landing page preview to create a sample request.</p></div></div>
+          </section>
+          <section class="panel">
+            <div class="section-heading compact"><div><p class="eyebrow">PAYMENT PROCESSING</p><h2>Connection details</h2></div><span class="status-tag amber">Not connected</span></div>
+            <p class="panel-copy">Keep the setup notes here. Add live keys only through the approved provider’s secret manager when you’re ready.</p>
+            <dl class="detail-list"><div><dt>Provider</dt><dd><input id="provider-name" value="Stripe (placeholder)" aria-label="Payment provider"></dd></div><div><dt>Checkout mode</dt><dd><span class="inline-value">Disabled until approved</span></dd></div><div><dt>Success event</dt><dd><span class="inline-value">Payment confirmation webhook · pending</span></dd></div><div><dt>Invoice & receipt</dt><dd><span class="inline-value">Provider-generated links · pending</span></dd></div></dl>
+            <label class="field-label" for="payment-notes">Setup notes</label><textarea id="payment-notes" rows="3" placeholder="Account, invoice, tax, and fulfillment decisions to confirm…"></textarea><button class="button button-outline save-payment" id="save-payment">Save notes</button><span class="saved-note" id="payment-saved" aria-live="polite"></span>
+          </section>
+        </div>
+
+        <div class="two-column lower-grid">
+          <section class="panel">
+            <div class="section-heading compact"><div><p class="eyebrow">SALES PAGE</p><h2>Landing-page copy</h2></div><button class="text-button" id="open-landing">Open preview</button></div>
+            <p class="panel-copy">Edit the draft copy and preview it before the public URL is activated.</p>
+            <label class="field-label" for="copy-headline">Headline</label><input id="copy-headline" value="Choose the amount that works for you.">
+            <label class="field-label" for="copy-subheadline">Supporting copy</label><textarea id="copy-subheadline" rows="3">Select or enter an amount to see the digital product associated with it. Your selection will be reviewed before checkout is enabled.</textarea>
+            <label class="field-label" for="copy-button">Button label</label><input id="copy-button" value="See my product match">
+            <button class="button button-outline" id="save-copy">Save landing-page copy</button><span class="saved-note" id="copy-saved" aria-live="polite"></span>
+          </section>
+          <section class="panel">
+            <div class="section-heading compact"><div><p class="eyebrow">BUILD CHECKLIST</p><h2>Setup & verification</h2></div><span class="status-tag slate" id="task-count">0 / 0 complete</span></div>
+            <div id="tasks-list" class="task-list"></div>
+          </section>
+        </div>
+        <footer class="footer-note"><span>ATHENA’S ADVANTAGE</span><span>Draft workspace · No live payments · No customer charges</span></footer>
+      </section>
+
+      <section class="view landing-view" id="landing-view" aria-labelledby="landing-title">
+        <div class="landing-bar"><button class="back-link" data-view="workspace">← Back to owner workspace</button><span class="status-tag amber">Landing-page preview</span></div>
+        <div class="landing-hero">
+          <div class="landing-copy"><p class="eyebrow">ATHENA’S ADVANTAGE</p><h1 id="landing-title">Choose the amount<br><em>that works for you.</em></h1><p id="landing-subheadline">Select or enter an amount to see the digital product associated with it. Your selection will be reviewed before checkout is enabled.</p><div class="trust-row"><span><b>01</b> Choose an amount</span><span><b>02</b> Review your match</span><span><b>03</b> Continue when checkout is ready</span></div></div>
+          <form class="amount-card" id="customer-form">
+            <div class="amount-card-head"><span class="step-marker">01</span><div><span class="tiny-label">YOUR AMOUNT</span><h2>What would you like to spend?</h2></div></div>
+            <label class="field-label" for="customer-amount">Choose or enter an amount</label>
+            <div class="money-input"><span>$</span><input id="customer-amount" inputmode="decimal" type="number" step="0.01" min="0.01" placeholder="Enter your amount" required></div>
+            <div class="suggested-amounts" id="suggested-amounts"></div>
+            <div class="match-preview" id="match-preview" aria-live="polite"><span class="match-icon">✦</span><div><strong>Your digital product match will appear here.</strong><span>Enter an amount to check for an exact match.</span></div></div>
+            <label class="field-label" for="customer-name">Your name</label><input id="customer-name" autocomplete="name" placeholder="Name" required>
+            <label class="field-label" for="customer-email">Email for your delivery details</label><input id="customer-email" autocomplete="email" type="email" placeholder="you@example.com" required>
+            <button class="button button-dark submit-request" type="submit" id="request-submit">See my product match</button>
+            <p class="checkout-note"><span>🔒</span> This is a preview. No payment is collected and no invoice or product is issued.</p>
+            <div class="form-result" id="form-result" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+        <div class="landing-foot"><span>ATHENA’S ADVANTAGE</span><span>Product and price details are being finalized.</span></div>
+      </section>
+    </main>
+
+    <dialog id="rule-dialog" class="dialog-card">
+      <form method="dialog" id="rule-form"><div class="dialog-head"><div><p class="eyebrow">RULE EDITOR</p><h2 id="dialog-title">Add amount rule</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><input type="hidden" id="rule-id"><label class="field-label" for="rule-amount">Exact amount in dollars</label><div class="money-input compact-money"><span>$</span><input id="rule-amount" inputmode="decimal" type="number" min="0.01" step="0.01" placeholder="Amount pending" required></div><label class="field-label" for="rule-product">Digital product name</label><input id="rule-product" placeholder="Product name pending" required><label class="field-label" for="rule-description">Product delivery note</label><textarea id="rule-description" rows="3" placeholder="File, link, or delivery details to add later"></textarea><label class="check-line"><input id="rule-approved" type="checkbox"> I have reviewed this amount and product rule</label><p class="dialog-note">Saving a rule does not turn on checkout. Real invoices require a verified successful payment from the connected provider.</p><div class="dialog-actions"><button type="button" class="button button-danger" id="delete-rule">Delete rule</button><span></span><button type="button" class="button button-outline" id="cancel-rule">Cancel</button><button class="button button-dark" id="save-rule">Save rule</button></div></form>
+    </dialog>
+    <dialog id="customer-dialog" class="dialog-card">
+      <form method="dialog" id="customer-form-editor"><div class="dialog-head"><div><p class="eyebrow">CUSTOMER RECORD</p><h2>Update payment & invoice</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><input type="hidden" id="customer-record-id"><p id="customer-record-summary" class="customer-summary"></p><label class="field-label" for="customer-payment-status">Payment status</label><select id="customer-payment-status"><option>Unconfirmed</option><option>Paid (verified)</option><option>Failed</option><option>Refunded</option></select><label class="check-line"><input id="payment-verified" type="checkbox"> I checked the payment in the provider dashboard</label><label class="field-label" for="customer-invoice-status">Invoice status</label><select id="customer-invoice-status"><option>Not issued</option><option>Draft</option><option>Issued</option><option>Paid</option><option>Voided</option></select><label class="field-label" for="invoice-link">Invoice link</label><input id="invoice-link" type="url" placeholder="https://…"><label class="field-label" for="receipt-link">Receipt link</label><input id="receipt-link" type="url" placeholder="https://…"><p class="dialog-note">Only record Paid after verifying the successful payment in Stripe. This draft does not create invoices or receipt links for you.</p><div class="dialog-actions"><span></span><button type="button" class="button button-outline" id="cancel-customer">Cancel</button><button class="button button-dark" id="save-customer">Save customer record</button></div></form>
+    </dialog>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
