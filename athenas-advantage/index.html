@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101b31">
   <meta name="description" content="Athena’s Advantage amount-to-product workflow and landing page draft.">
   <title>Athena’s Advantage</title>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-shell">
@@ -113,6 +113,6 @@
       <form method="dialog" id="customer-form-editor"><div class="dialog-head"><div><p class="eyebrow">CUSTOMER RECORD</p><h2>Update payment & invoice</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><input type="hidden" id="customer-record-id"><p id="customer-record-summary" class="customer-summary"></p><label class="field-label" for="customer-payment-status">Payment status</label><select id="customer-payment-status"><option>Unconfirmed</option><option>Paid (verified)</option><option>Failed</option><option>Refunded</option></select><label class="check-line"><input id="payment-verified" type="checkbox"> I checked the payment in the provider dashboard</label><label class="field-label" for="customer-invoice-status">Invoice status</label><select id="customer-invoice-status"><option>Not issued</option><option>Draft</option><option>Issued</option><option>Paid</option><option>Voided</option></select><label class="field-label" for="invoice-link">Invoice link</label><input id="invoice-link" type="url" placeholder="https://…"><label class="field-label" for="receipt-link">Receipt link</label><input id="receipt-link" type="url" placeholder="https://…"><p class="dialog-note">Only record Paid after verifying the successful payment in Stripe. This draft does not create invoices or receipt links for you.</p><div class="dialog-actions"><span></span><button type="button" class="button button-outline" id="cancel-customer">Cancel</button><button class="button button-dark" id="save-customer">Save customer record</button></div></form>
     </dialog>
   </div>
-  <script src="/app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
